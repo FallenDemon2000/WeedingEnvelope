@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Angelo &amp; Viviane convidam-no a celebrar o seu casamento a 18 de setembro de 2027.">
+    <meta name="theme-color" content="#E8DDF7">
+    <title>Angelo &amp; Viviane | 18.09.2027</title>
+    <link type="text/css" rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Shown while the Compose/Wasm bundle downloads; the app canvas covers it once rendered. -->
+    <div id="loader" role="status">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 50 50" aria-hidden="true">
+            <circle cx="25" cy="25" r="20" stroke="#E8DDF7" stroke-width="4" fill="none"/>
+            <circle cx="25" cy="25" r="20" stroke="#C76B98" stroke-width="4" fill="none" stroke-linecap="round"
+                    stroke-dasharray="90 125">
+                <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1s"
+                                  repeatCount="indefinite"/>
+            </circle>
+        </svg>
+        <p id="loader-text">A preparar o seu convite…</p>
+    </div>
+    <script>
+        // Match the loader to the language the app will pick: ?lang= link first, then the saved choice.
+        (function () {
+            var lang = new URLSearchParams(location.search).get('lang');
+            try { lang = lang || localStorage.getItem('weddingsite.language'); } catch (e) {}
+            if (lang && lang.toLowerCase() === 'en') {
+                document.documentElement.lang = 'en';
+                document.getElementById('loader-text').textContent = 'Preparing your invitation…';
+            }
+        })();
+    </script>
+    <!--
+        Netlify Forms detects this hidden form at deploy time; the app posts RSVPs to it
+        (see shared/.../rsvp/Rsvp.kt). Field names must match rsvpFormBody().
+    -->
+    <form name="rsvp" data-netlify="true" netlify-honeypot="bot-field" hidden>
+        <input type="text" name="name">
+        <input type="text" name="attending">
+        <textarea name="message"></textarea>
+        <input type="text" name="language">
+        <input type="text" name="bot-field">
+    </form>
+    <script type="application/javascript" src="webApp.js"></script>
+</body>
+</html>
