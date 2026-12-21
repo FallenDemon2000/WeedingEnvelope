@@ -29,21 +29,25 @@ Browser tests need Chrome. With another Chromium browser, set `CHROME_BIN`, for 
 
 ## Deploy to Netlify
 
-1. Build the static site:
-   ```
-   ./gradlew :webApp:wasmJsBrowserDistribution
-   ```
-   The site is written to `webApp/build/dist/wasmJs/productionExecutable/`.
-2. Create a free account at [netlify.com](https://www.netlify.com/) and add a new project by
-   **deploying manually**: drag the `productionExecutable` folder onto the upload area.
-   For later updates, open the project's **Deploys** page and drag the rebuilt folder again
-   (or use the [Netlify CLI](https://docs.netlify.com/cli/get-started/):
-   `netlify deploy --prod --dir=webApp/build/dist/wasmJs/productionExecutable`).
-3. Turn on RSVPs: in the project, go to **Forms** and select **Enable form detection**, then deploy once more
-   so Netlify finds the hidden `rsvp` form in `index.html`.
-4. Get every RSVP by email: in the project configuration, open **Notifications → Emails and webhooks →
+### From GitHub (recommended)
+
+Build settings live in `netlify.toml`, so every push to `main` rebuilds and publishes the site.
+
+1. In Netlify, choose **Add new project → Import an existing project → GitHub** and pick this repository.
+2. On the setup page, leave the fields empty (or use the same values as `netlify.toml`):
+   - Base directory: empty
+   - Build command: `./gradlew :webApp:wasmJsBrowserDistribution --no-daemon -Pkotlin.compiler.execution.strategy=in-process`
+   - Publish directory: `webApp/build/dist/wasmJs/productionExecutable`
+   - Functions directory, Node version, keys and secrets: not needed
+3. Deploy. The first build takes a few minutes because Gradle downloads its dependencies.
+4. Turn on RSVPs: in the project, go to **Forms** and select **Enable form detection**, then trigger a new deploy
+   (**Deploys → Trigger deploy**) so Netlify finds the hidden `rsvp` form in `index.html`.
+5. Get every RSVP by email: in the project configuration, open **Notifications → Emails and webhooks →
    Form submission notifications**, add an **Email notification** for the `rsvp` form and enter your email address.
    All replies are also listed under **Forms → rsvp** (and can be exported as CSV).
 
-Building on Netlify from a Git repository is possible too, but the build needs a JDK and Gradle,
-so manual deploys of the locally built folder are the simplest option.
+### Manual upload
+
+Run `./gradlew :webApp:wasmJsBrowserDistribution` and drag the `webApp/build/dist/wasmJs/productionExecutable/`
+folder onto the project's **Deploys** page (or use the [Netlify CLI](https://docs.netlify.com/cli/get-started/):
+`netlify deploy --prod --dir=webApp/build/dist/wasmJs/productionExecutable`). Steps 4 and 5 above apply too.

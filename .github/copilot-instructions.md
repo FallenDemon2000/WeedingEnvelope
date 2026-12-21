@@ -18,7 +18,7 @@ Guests will mostly open the site on phones from a shared link, so prioritize mob
 - **Load time**: Compose Web downloads several MB (Skiko/Wasm) before rendering. Show the envelope as early as possible, keep the initial bundle and assets lean, and keep the HTML loading indicator in `index.html` meaningful until Compose takes over.
 - **Languages**: Portuguese is the main language and the default. English is shown when the URL has `?lang=en` (links shared with English-speaking guests) or when the guest picks it in the PT/EN toggle (on the envelope and in the sticky menu). Precedence: URL parameter, then the choice saved in `localStorage`, then Portuguese. Every guest-facing text must exist in both languages.
 - **RSVP**: as simple as possible, a name field, an optional message and two buttons (yes / no). Replies are POSTed to **Netlify Forms** (no own backend); Netlify stores them and emails the couple. If sending fails, the form shows the couple's email as a fallback.
-- **Hosting**: Netlify, deploying the locally built static site (see `README.md`).
+- **Hosting**: Netlify, built from GitHub on every push using `netlify.toml` (Gradle build command and publish directory; Netlify's build image provides the JDK). Manual upload of the locally built site also works (see `README.md`).
 - **Links to sections**: guests must be able to open a direct link to a section (e.g. `#rsvp`). Compose Web has no built-in URL routing, so sync the URL hash with the scrolled section, scroll to the hashed section on load, and skip the envelope when a section link is opened. This is a secondary path: the main shared link is the root URL with the envelope intro, so optimize for that flow first.
 
 ## Build and run
