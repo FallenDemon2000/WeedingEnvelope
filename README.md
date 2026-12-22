@@ -1,6 +1,6 @@
 # Angelo & Viviane wedding website
 
-A one-page wedding website built with Kotlin and Compose Multiplatform for the browser (Kotlin/Wasm).
+A one-page wedding website built with Kotlin/JS and Compose Multiplatform for the browser.
 Guests open a glowing envelope, watch it open, and land on the invitation with a sticky menu for
 the schedule, location, accommodation, dress code, RSVP and gifts.
 
@@ -13,7 +13,7 @@ the schedule, location, accommodation, dress code, RSVP and gifts.
 ## Run locally
 
 ```
-./gradlew :webApp:wasmJsBrowserDevelopmentRun
+./gradlew :webApp:jsBrowserDevelopmentRun
 ```
 
 RSVP submissions only work once deployed to Netlify; locally the form shows the "couldn't send" fallback.
@@ -36,8 +36,8 @@ Build settings live in `netlify.toml`, so every push to `main` rebuilds and publ
 1. In Netlify, choose **Add new project → Import an existing project → GitHub** and pick this repository.
 2. On the setup page, leave the fields empty (or use the same values as `netlify.toml`):
    - Base directory: empty
-   - Build command: `./gradlew :webApp:wasmJsBrowserDistribution --no-daemon -Pkotlin.compiler.execution.strategy=in-process`
-   - Publish directory: `webApp/build/dist/wasmJs/productionExecutable`
+   - Build command: `./gradlew :webApp:jsBrowserDistribution --no-daemon -Pkotlin.compiler.execution.strategy=in-process`
+   - Publish directory: `webApp/build/dist/js/productionExecutable`
    - Functions directory, Node version, keys and secrets: not needed
 3. Deploy. The first build takes a few minutes because Gradle downloads its dependencies.
 4. Turn on RSVPs: in the project, go to **Forms** and select **Enable form detection**, then trigger a new deploy
@@ -48,6 +48,6 @@ Build settings live in `netlify.toml`, so every push to `main` rebuilds and publ
 
 ### Manual upload
 
-Run `./gradlew :webApp:wasmJsBrowserDistribution` and drag the `webApp/build/dist/wasmJs/productionExecutable/`
+Run `./gradlew :webApp:jsBrowserDistribution` and drag the `webApp/build/dist/js/productionExecutable/`
 folder onto the project's **Deploys** page (or use the [Netlify CLI](https://docs.netlify.com/cli/get-started/):
-`netlify deploy --prod --dir=webApp/build/dist/wasmJs/productionExecutable`). Steps 4 and 5 above apply too.
+`netlify deploy --prod --dir=webApp/build/dist/js/productionExecutable`). Steps 4 and 5 above apply too.

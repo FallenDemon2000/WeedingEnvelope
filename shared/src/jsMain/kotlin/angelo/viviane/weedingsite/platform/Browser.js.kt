@@ -2,7 +2,6 @@ package angelo.viviane.weedingsite.platform
 
 import js.objects.unsafeJso
 import web.dom.document
-import web.history.history
 import web.http.BodyInit
 import web.http.Headers
 import web.http.POST
@@ -12,7 +11,6 @@ import web.http.fetch
 import web.location.location
 import web.storage.localStorage
 import kotlin.coroutines.cancellation.CancellationException
-import kotlin.js.ExperimentalWasmJsInterop
 
 private const val ENVELOPE_OPENED_KEY = "weddingsite.envelopeOpened"
 private const val LANGUAGE_KEY = "weddingsite.language"
@@ -55,7 +53,6 @@ actual fun setDocumentLanguage(code: String) {
     document.documentElement.lang = code
 }
 
-@OptIn(ExperimentalWasmJsInterop::class)
 actual suspend fun postForm(body: String): Boolean =
     try {
         fetch(
@@ -79,10 +76,9 @@ private fun readStorage(key: String): String? =
         null
     }
 
-@OptIn(ExperimentalWasmJsInterop::class)
 private fun replaceUrl(url: String) {
     try {
-        history.replaceState(null, "", url)
+        js("window.history.replaceState(null, '', url)")
     } catch (_: Throwable) {
     }
 }

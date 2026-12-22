@@ -1,6 +1,6 @@
 # Netlify build settings for Git-based deploys (these override the values in the Netlify UI).
-# Netlify's build image ships a JDK, so the Gradle wrapper can build the static Wasm site directly.
+# Netlify's build image ships a JDK, so the Gradle wrapper can build the static JavaScript site directly.
 [build]
   # --no-daemon and in-process Kotlin compilation keep the build in a single JVM to save memory.
-  command = "./gradlew :webApp:wasmJsBrowserDistribution --no-daemon -Pkotlin.compiler.execution.strategy=in-process"
-  publish = "webApp/build/dist/wasmJs/productionExecutable"
+  command = "./gradlew :webApp:jsBrowserDistribution --no-daemon -Pkotlin.compiler.execution.strategy=in-process"
+  publish = "webApp/build/dist/js/productionExecutable"

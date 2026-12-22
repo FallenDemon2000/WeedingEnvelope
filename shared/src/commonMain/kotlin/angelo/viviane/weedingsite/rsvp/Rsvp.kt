@@ -2,7 +2,7 @@ package angelo.viviane.weedingsite.rsvp
 
 /**
  * Name of the Netlify form that receives RSVPs. It must match the hidden `<form name="rsvp">`
- * in `webApp/src/webMain/resources/index.html`, which Netlify detects at deploy time.
+ * in `webApp/src/jsMain/resources/index.html`, which Netlify detects at deploy time.
  */
 const val RSVP_FORM_NAME = "rsvp"
 
