@@ -109,20 +109,6 @@ fun LocationSection() = SectionContainer(Section.Location) {
 }
 
 @Composable
-fun AccommodationSection() = SectionContainer(Section.Accommodation) {
-    val uriHandler = LocalUriHandler.current
-    BodyText(WeddingContent.ACCOMMODATION_INTRO.text)
-    WeddingContent.stays.forEach { stay ->
-        InfoCard {
-            Text(stay.name, style = MaterialTheme.typography.titleMedium)
-            Text(stay.distance.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
-            Text(stay.note.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick = { uriHandler.openUri(stay.url) }) { Text(UiText.ViewWebsite.text) }
-        }
-    }
-}
-
-@Composable
 fun DressCodeSection() = SectionContainer(Section.DressCode) {
     InfoCard(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(WeddingContent.DRESS_CODE_TITLE.text, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
@@ -132,7 +118,7 @@ fun DressCodeSection() = SectionContainer(Section.DressCode) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             WeddingContent.DRESS_CODE_COLOURS
                 .zip(listOf(WeddingColors.Lavender, WeddingColors.Lilac, WeddingColors.Blush, WeddingColors.Rose))
-                .forEach { (name, color) -> Swatch(name.text, color) }
+                .forEach { [name, color] -> Swatch(name.text, color) }
         }
         Spacer(Modifier.height(16.dp))
         Text(WeddingContent.DRESS_CODE_NOTE.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -152,6 +138,46 @@ fun RsvpSection() = SectionContainer(Section.Rsvp) {
         )
         Spacer(Modifier.height(20.dp))
         RsvpForm()
+    }
+}
+
+
+@Composable
+fun AccommodationSection() = SectionContainer(Section.Accommodation) {
+    val uriHandler = LocalUriHandler.current
+    BodyText(WeddingContent.ACCOMMODATION_INTRO.text)
+    WeddingContent.stays.forEach { stay ->
+        InfoCard {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(stay.name, style = MaterialTheme.typography.titleMedium)
+                    Text(stay.distance.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
+                    Text(stay.note.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TextButton(onClick = { uriHandler.openUri(stay.url) }) { Text(UiText.ViewWebsite.text) }
+                }
+                Column(
+                    modifier = Modifier.width(104.dp),
+                    horizontalAlignment = Alignment.End,
+                ) {
+                    Text(
+                        stay.price.text,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.secondary,
+                        textAlign = TextAlign.End,
+                    )
+                    Text(
+                        WeddingContent.ACCOMMODATION_PRICE_NOTE.text,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.End,
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -176,7 +202,12 @@ private fun SectionContainer(section: Section, content: @Composable ColumnScope.
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(section.title.text.uppercase(), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+            Text(
+                text = section.title.text.uppercase(),
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+            )
             HeartDivider(Modifier.padding(top = 12.dp))
         }
         content()
@@ -205,7 +236,12 @@ private fun Eyebrow(text: String) {
 
 @Composable
 private fun BodyText(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyLarge,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable
