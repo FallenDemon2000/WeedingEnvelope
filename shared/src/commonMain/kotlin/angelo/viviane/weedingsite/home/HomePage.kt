@@ -82,7 +82,6 @@ fun HomePage(
                         Section.Location -> LocationSection()
                         Section.DressCode -> DressCodeSection()
                         Section.Rsvp -> RsvpSection()
-                        Section.Gifts -> GiftsSection()
                         Section.Accommodation -> AccommodationSection()
                     }
                 }

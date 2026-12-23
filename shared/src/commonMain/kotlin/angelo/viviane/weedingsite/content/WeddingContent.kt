@@ -103,13 +103,6 @@ object WeddingContent {
 
     /** Shown as a fallback if an RSVP cannot be sent. Netlify also emails each RSVP here (see README). */
     const val CONTACT_EMAIL = "amendona6@gmail.com"
-
-    val GIFTS_MESSAGE = Localized(
-        "A sua presença é o melhor presente. Se quiser contribuir para a nossa lua de mel, pode usar a conta abaixo.",
-        "Your presence is the greatest gift. If you would like to contribute to our honeymoon, you can use the account below.",
-    )
-    const val GIFTS_ACCOUNT_HOLDER = "Angelo & Viviane"
-    const val GIFTS_IBAN = "PT50 0000 0000 0000 0000 0000 0"
 }
 
 data class ScheduleItem(val time: String, val title: Localized, val description: Localized)

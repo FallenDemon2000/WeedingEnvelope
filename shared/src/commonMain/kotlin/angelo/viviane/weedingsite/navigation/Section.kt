@@ -9,7 +9,6 @@ enum class Section(val id: String, val title: Localized) {
     Location("location", Localized("Local", "Location")),
     DressCode("dress-code", Localized("Dress code", "Dress code")),
     Rsvp("rsvp", Localized("Confirmar", "RSVP")),
-    Gifts("gifts", Localized("Presentes", "Gifts")),
     Accommodation("accommodation", Localized("Sugestões de alojamento", "Suggested stays"));
 
     companion object {

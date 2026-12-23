@@ -2,7 +2,7 @@
 
 A one-page wedding website built with Kotlin/JS and Compose Multiplatform for the browser.
 Guests open a glowing envelope, watch it open, and land on the invitation with a sticky menu for
-the schedule, location, accommodation, dress code, RSVP and gifts.
+the schedule, location, dress code, RSVP and accommodation.
 
 - **Languages:** Portuguese by default; English via the PT/EN toggle or by sharing a link with `?lang=en`
   (e.g. `https://your-site.netlify.app/?lang=en`). The choice is remembered on the guest's device.

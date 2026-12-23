@@ -9,16 +9,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -33,14 +32,13 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import angelo.viviane.weedingsite.content.WeddingContent
 import angelo.viviane.weedingsite.i18n.UiText
 import angelo.viviane.weedingsite.i18n.text
-import angelo.viviane.weedingsite.rsvp.RsvpForm
 import angelo.viviane.weedingsite.navigation.Section
+import angelo.viviane.weedingsite.rsvp.RsvpForm
 import angelo.viviane.weedingsite.theme.WeddingColors
 import angelo.viviane.weedingsite.ui.HeartDivider
 import angelo.viviane.weedingsite.ui.INVITATION_ASPECT_RATIO
@@ -154,18 +152,6 @@ fun RsvpSection() = SectionContainer(Section.Rsvp) {
         )
         Spacer(Modifier.height(20.dp))
         RsvpForm()
-    }
-}
-
-@Composable
-fun GiftsSection() = SectionContainer(Section.Gifts) {
-    InfoCard(horizontalAlignment = Alignment.CenterHorizontally) {
-        BodyText(WeddingContent.GIFTS_MESSAGE.text)
-        Spacer(Modifier.height(16.dp))
-        Eyebrow(WeddingContent.GIFTS_ACCOUNT_HOLDER)
-        SelectionContainer {
-            Text(WeddingContent.GIFTS_IBAN, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
-        }
     }
 }
 
