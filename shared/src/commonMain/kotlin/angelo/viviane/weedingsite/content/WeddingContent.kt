@@ -57,14 +57,29 @@ object WeddingContent {
     )
 
     val ACCOMMODATION_INTRO = Localized(
-        "Para quem vem de longe, estes locais ficam perto da quinta. Mencione o nosso casamento para obter um preço especial.",
-        "For guests travelling from afar, these places are close to the venue. Mention our wedding for a special rate.",
+        "Para quem vem de longe, sugerimos estes hotéis na zona do Campo Grande, a poucos minutos de carro da igreja. Assim será mais fácil chegar a tempo à cerimónia. Cada convidado deverá fazer a sua própria reserva.",
+        "For guests travelling from afar, we suggest these hotels in the Campo Grande area, just a short drive from the church. This will make it easier to arrive at the ceremony on time. Guests are responsible for making their own reservations.",
     )
 
     val stays = listOf(
-        Stay("Hotel Lavanda", Localized("A 5 min da quinta", "5 min from the venue"), Localized("Inclui transporte.", "Shuttle service included."), "https://example.com/hotel-lavanda"),
-        Stay("Casa Rosa Guesthouse", Localized("A 10 min da quinta", "10 min from the venue"), Localized("Quartos acolhedores no centro histórico.", "Cosy rooms in the old town."), "https://example.com/casa-rosa"),
-        Stay("Serra Boutique Hotel", Localized("A 15 min da quinta", "15 min from the venue"), Localized("Piscina e spa.", "Pool and spa."), "https://example.com/serra-boutique"),
+        Stay(
+            "Radisson Blu Hotel Lisbon",
+            Localized("Campo Grande, perto da igreja", "Campo Grande, near the church"),
+            Localized("Próximo do metro e do aeroporto.", "Close to the metro and airport."),
+            "https://www.radissonhotels.com/pt-br/hoteis/radisson-blu-lisbon",
+        ),
+        Stay(
+            "NH Lisboa Campo Grande",
+            Localized("Campo Grande, perto da igreja", "Campo Grande, near the church"),
+            Localized("Em frente ao Jardim Mário Soares e perto do metro.", "Opposite Jardim Mário Soares and close to the metro."),
+            "https://www.nh-hotels.com/pt/hotel/nh-lisboa-campo-grande",
+        ),
+        Stay(
+            "Masa Hotel Campo Grande",
+            Localized("Campo Grande, perto da igreja", "Campo Grande, near the church"),
+            Localized("Hotel com estacionamento, spa e receção 24 horas.", "Hotel with parking, a spa and 24-hour reception."),
+            "https://www.masahotels-lisboncollection.com/pt",
+        ),
     )
 
     val DRESS_CODE_TITLE = Localized("Formal / cocktail", "Formal / cocktail attire")
