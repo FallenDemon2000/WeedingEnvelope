@@ -4,20 +4,20 @@ import angelo.viviane.weedingsite.i18n.Localized
 
 /**
  * All guest-facing wedding information, with Portuguese and English side by side.
- * Everything here is placeholder (dummy) data and should be replaced with the real details.
+ * Some details are still placeholder data and should be replaced as plans are confirmed.
  */
 object WeddingContent {
-    const val PARTNER_ONE = "Angelo"
+    const val PARTNER_ONE = "Ângelo"
     const val PARTNER_TWO = "Viviane"
     const val COUPLE_NAMES = "$PARTNER_ONE & $PARTNER_TWO"
-    const val MONOGRAM = "A & V"
+    const val MONOGRAM = "Â & V"
 
-    val DATE_LONG = Localized("Sábado, 18 de setembro de 2027", "Saturday, 18 September 2027")
-    const val DATE_SHORT = "18.09.2027"
-    const val START_TIME = "16:00"
-    const val CITY = "Sintra, Portugal"
+    val DATE_LONG = Localized("Sábado, 04 de Setembro de 2027", "Saturday, 04 September 2027")
+    const val DATE_SHORT = "04.09.2027"
+    const val START_TIME = "10:00"
+    const val CITY = "Lumiar, Lisboa"
 
-    /** Ceremony start, 2027-09-18 16:00 Lisbon time (UTC+1). */
+    /** Ceremony start, 2027-09-04 10:00 Lisbon time (UTC+1). */
     const val WEDDING_START_EPOCH_MILLIS = 1_821_279_600_000L
 
     val INVITATION_INTRO = Localized("Juntamente com as nossas famílias", "Together with our families")
@@ -27,8 +27,7 @@ object WeddingContent {
     )
 
     val schedule = listOf(
-        ScheduleItem("15:30", Localized("Chegada dos convidados", "Guest arrival"), Localized("Bebidas de boas-vindas no jardim.", "Welcome drinks in the garden.")),
-        ScheduleItem("16:00", Localized("Cerimónia", "Ceremony"), Localized("Pedimos que se sentem uns minutos antes.", "Please be seated a few minutes early.")),
+        ScheduleItem(START_TIME, Localized("Cerimónia", "Ceremony"), Localized("Pedimos que se sentem uns minutos antes.", "Please be seated a few minutes early.")),
         ScheduleItem("17:00", Localized("Cocktail", "Cocktail hour"), Localized("Fotografias, aperitivos e música.", "Photos, appetizers and music.")),
         ScheduleItem("19:00", Localized("Jantar", "Dinner"), Localized("O jantar é servido no salão principal.", "Dinner is served in the main hall.")),
         ScheduleItem("21:30", Localized("Primeira dança e festa", "First dance & party"), Localized("Hora de celebrar na pista de dança.", "Time to celebrate on the dance floor.")),
@@ -38,10 +37,10 @@ object WeddingContent {
     val venues = listOf(
         Venue(
             label = Localized("Cerimónia", "Ceremony"),
-            name = "Capela de Santa Lavanda",
-            time = Localized("16:00", "16:00"),
-            address = "Rua das Flores 12, 2710-000 Sintra, Portugal",
-            mapsUrl = "https://www.google.com/maps/search/?api=1&query=Sintra%2C+Portugal",
+            name = "Igreja de São João Batista do Lumiar",
+            time = Localized(START_TIME, START_TIME),
+            address = "Largo São João Baptista 1, 1600-483 Lisboa, Portugal",
+            mapsUrl = "https://www.google.com/maps/search/?api=1&query=Igreja+de+Sao+Joao+Batista+do+Lumiar%2C+Lisboa",
         ),
         Venue(
             label = Localized("Copo-d'água", "Reception"),
