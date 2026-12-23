@@ -75,7 +75,10 @@ fun ScheduleSection() = SectionContainer(Section.Schedule) {
     InfoCard {
         WeddingContent.schedule.forEachIndexed { index, item ->
             if (index > 0) HorizontalDivider(Modifier.padding(vertical = 12.dp), color = MaterialTheme.colorScheme.outlineVariant)
-            Row(Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     item.time,
                     style = MaterialTheme.typography.titleMedium,
