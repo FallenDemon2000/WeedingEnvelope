@@ -7,10 +7,9 @@ enum class Section(val id: String, val title: Localized) {
     Invitation("invitation", Localized("Convite", "Invitation")),
     Schedule("schedule", Localized("Programa", "Schedule")),
     Location("location", Localized("Local", "Location")),
-    Accommodation("accommodation", Localized("Alojamento", "Stay")),
     DressCode("dress-code", Localized("Dress code", "Dress code")),
     Rsvp("rsvp", Localized("Confirmar", "RSVP")),
-    Gifts("gifts", Localized("Presentes", "Gifts"));
+    Accommodation("accommodation", Localized("Sugestões de alojamento", "Suggested stays"));
 
     companion object {
         fun fromHash(hash: String): Section? {

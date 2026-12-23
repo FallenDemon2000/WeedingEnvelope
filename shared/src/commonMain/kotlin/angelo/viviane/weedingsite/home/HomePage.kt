@@ -80,10 +80,9 @@ fun HomePage(
                         Section.Invitation -> InvitationSection()
                         Section.Schedule -> ScheduleSection()
                         Section.Location -> LocationSection()
-                        Section.Accommodation -> AccommodationSection()
                         Section.DressCode -> DressCodeSection()
                         Section.Rsvp -> RsvpSection()
-                        Section.Gifts -> GiftsSection()
+                        Section.Accommodation -> AccommodationSection()
                     }
                 }
                 item(key = "footer") { Footer(onReplayEnvelope) }

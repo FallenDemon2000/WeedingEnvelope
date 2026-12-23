@@ -4,21 +4,21 @@ import angelo.viviane.weedingsite.i18n.Localized
 
 /**
  * All guest-facing wedding information, with Portuguese and English side by side.
- * Everything here is placeholder (dummy) data and should be replaced with the real details.
+ * Some details are still placeholder data and should be replaced as plans are confirmed.
  */
 object WeddingContent {
-    const val PARTNER_ONE = "Angelo"
+    const val PARTNER_ONE = "Ângelo"
     const val PARTNER_TWO = "Viviane"
     const val COUPLE_NAMES = "$PARTNER_ONE & $PARTNER_TWO"
-    const val MONOGRAM = "A & V"
+    const val MONOGRAM = "Â & V"
 
-    val DATE_LONG = Localized("Sábado, 18 de setembro de 2027", "Saturday, 18 September 2027")
-    const val DATE_SHORT = "18.09.2027"
-    const val START_TIME = "16:00"
-    const val CITY = "Sintra, Portugal"
+    val DATE_LONG = Localized("Sábado, 04 de Setembro de 2027", "Saturday, 04 September 2027")
+    const val DATE_SHORT = "04.09.2027"
+    const val START_TIME = "10:00"
+    const val CITY = "Lumiar, Lisboa"
 
-    /** Ceremony start, 2027-09-18 16:00 Lisbon time (UTC+1). */
-    const val WEDDING_START_EPOCH_MILLIS = 1_821_279_600_000L
+    /** Guest-facing ceremony start, 2027-09-04 10:00 Lisbon time (UTC+1). */
+    const val WEDDING_START_EPOCH_MILLIS = 1_820_048_400_000L
 
     val INVITATION_INTRO = Localized("Juntamente com as nossas famílias", "Together with our families")
     val INVITATION_MESSAGE = Localized(
@@ -27,21 +27,25 @@ object WeddingContent {
     )
 
     val schedule = listOf(
-        ScheduleItem("15:30", Localized("Chegada dos convidados", "Guest arrival"), Localized("Bebidas de boas-vindas no jardim.", "Welcome drinks in the garden.")),
-        ScheduleItem("16:00", Localized("Cerimónia", "Ceremony"), Localized("Pedimos que se sentem uns minutos antes.", "Please be seated a few minutes early.")),
-        ScheduleItem("17:00", Localized("Cocktail", "Cocktail hour"), Localized("Fotografias, aperitivos e música.", "Photos, appetizers and music.")),
-        ScheduleItem("19:00", Localized("Jantar", "Dinner"), Localized("O jantar é servido no salão principal.", "Dinner is served in the main hall.")),
-        ScheduleItem("21:30", Localized("Primeira dança e festa", "First dance & party"), Localized("Hora de celebrar na pista de dança.", "Time to celebrate on the dance floor.")),
-        ScheduleItem("02:00", Localized("Despedida", "Farewell"), Localized("Transporte de regresso aos hotéis.", "Shuttles back to the hotels.")),
+        ScheduleItem(START_TIME, Localized("Cerimónia na igreja", "Church ceremony"), Localized("Igreja de São João Batista do Lumiar.", "At Igreja de São João Batista do Lumiar.")),
+        ScheduleItem("12:00", Localized("Autocarro para o espaço", "Bus to the venue"), Localized("Partida após a cerimónia.", "Departure after the ceremony.")),
+        ScheduleItem("13:00", Localized("Chegada ao espaço", "Arrival at the venue"), Localized("Receção dos convidados.", "Guest reception.")),
+        ScheduleItem("14:00", Localized("Sessão de fotografias", "Photo session"), Localized("Fotografias dos noivos e convidados.", "Photos with the newlyweds and guests.")),
+        ScheduleItem("14:30", Localized("Entrada dos noivos", "Newlyweds' entrance"), Localized("Entrada dos noivos no espaço.", "The newlyweds enter the venue.")),
+        ScheduleItem("15:00", Localized("Almoço", "Lunch"), Localized("Almoço de celebração.", "Celebration lunch.")),
+        ScheduleItem("16:00", Localized("Primeira dança", "First dance"), Localized("A primeira dança dos noivos.", "The newlyweds' first dance.")),
+        ScheduleItem("16:30", Localized("Abertura da pista", "Dance floor opens"), Localized("Início da dança.", "Dancing begins.")),
+        ScheduleItem("18:00", Localized("Bolo dos noivos", "Wedding cake"), Localized("Corte do bolo.", "Cake cutting.")),
+        ScheduleItem("20:00", Localized("Autocarro de regresso à igreja", "Bus back to the church"), Localized("Partida do espaço em direção à igreja.", "Departure from the venue back to the church.")),
     )
 
     val venues = listOf(
         Venue(
             label = Localized("Cerimónia", "Ceremony"),
-            name = "Capela de Santa Lavanda",
-            time = Localized("16:00", "16:00"),
-            address = "Rua das Flores 12, 2710-000 Sintra, Portugal",
-            mapsUrl = "https://www.google.com/maps/search/?api=1&query=Sintra%2C+Portugal",
+            name = "Igreja de São João Batista do Lumiar",
+            time = Localized(START_TIME, START_TIME),
+            address = "Largo São João Baptista 1, 1600-483 Lisboa, Portugal",
+            mapsUrl = "https://www.google.com/maps/search/?api=1&query=Igreja+de+Sao+Joao+Batista+do+Lumiar%2C+Lisboa",
         ),
         Venue(
             label = Localized("Copo-d'água", "Reception"),
@@ -53,14 +57,36 @@ object WeddingContent {
     )
 
     val ACCOMMODATION_INTRO = Localized(
-        "Para quem vem de longe, estes locais ficam perto da quinta. Mencione o nosso casamento para obter um preço especial.",
-        "For guests travelling from afar, these places are close to the venue. Mention our wedding for a special rate.",
+        "Para quem vem de longe, sugerimos estes hotéis na zona do Campo Grande, a poucos minutos de carro da igreja. Assim será mais fácil chegar a tempo à cerimónia. Cada convidado deverá fazer a sua própria reserva.",
+        "For guests travelling from afar, we suggest these hotels in the Campo Grande area, just a short drive from the church. This will make it easier to arrive at the ceremony on time. Guests are responsible for making their own reservations.",
+    )
+    val ACCOMMODATION_PRICE_NOTE = Localized(
+        "Preço aproximado por noite. Confirme o valor atual no site.",
+        "Approximate price per night. Check the current rate on the website.",
     )
 
     val stays = listOf(
-        Stay("Hotel Lavanda", Localized("A 5 min da quinta", "5 min from the venue"), Localized("Inclui transporte.", "Shuttle service included."), "https://example.com/hotel-lavanda"),
-        Stay("Casa Rosa Guesthouse", Localized("A 10 min da quinta", "10 min from the venue"), Localized("Quartos acolhedores no centro histórico.", "Cosy rooms in the old town."), "https://example.com/casa-rosa"),
-        Stay("Serra Boutique Hotel", Localized("A 15 min da quinta", "15 min from the venue"), Localized("Piscina e spa.", "Pool and spa."), "https://example.com/serra-boutique"),
+        Stay(
+            "Radisson Blu Hotel Lisbon",
+            Localized("Campo Grande, perto da igreja", "Campo Grande, near the church"),
+            Localized("Próximo do metro e do aeroporto.", "Close to the metro and airport."),
+            Localized("€120–€145", "€120–€145"),
+            "https://www.radissonhotels.com/pt-br/hoteis/radisson-blu-lisbon",
+        ),
+        Stay(
+            "NH Lisboa Campo Grande",
+            Localized("Campo Grande, perto da igreja", "Campo Grande, near the church"),
+            Localized("Em frente ao Jardim Mário Soares e perto do metro.", "Opposite Jardim Mário Soares and close to the metro."),
+            Localized("€75–€150", "€75–€150"),
+            "https://www.nh-hotels.com/pt/hotel/nh-lisboa-campo-grande",
+        ),
+        Stay(
+            "Masa Hotel Campo Grande",
+            Localized("Campo Grande, perto da igreja", "Campo Grande, near the church"),
+            Localized("Hotel com estacionamento, spa e receção 24 horas.", "Hotel with parking, a spa and 24-hour reception."),
+            Localized("€85–€150", "€85–€150"),
+            "https://www.masahotels-lisboncollection.com/pt",
+        ),
     )
 
     val DRESS_CODE_TITLE = Localized("Formal / cocktail", "Formal / cocktail attire")
@@ -84,13 +110,6 @@ object WeddingContent {
 
     /** Shown as a fallback if an RSVP cannot be sent. Netlify also emails each RSVP here (see README). */
     const val CONTACT_EMAIL = "amendona6@gmail.com"
-
-    val GIFTS_MESSAGE = Localized(
-        "A sua presença é o melhor presente. Se quiser contribuir para a nossa lua de mel, pode usar a conta abaixo.",
-        "Your presence is the greatest gift. If you would like to contribute to our honeymoon, you can use the account below.",
-    )
-    const val GIFTS_ACCOUNT_HOLDER = "Angelo & Viviane"
-    const val GIFTS_IBAN = "PT50 0000 0000 0000 0000 0000 0"
 }
 
 data class ScheduleItem(val time: String, val title: Localized, val description: Localized)
@@ -103,4 +122,10 @@ data class Venue(
     val mapsUrl: String,
 )
 
-data class Stay(val name: String, val distance: Localized, val note: Localized, val url: String)
+data class Stay(
+    val name: String,
+    val distance: Localized,
+    val note: Localized,
+    val price: Localized,
+    val url: String,
+)
