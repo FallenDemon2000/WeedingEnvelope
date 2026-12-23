@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -35,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -48,24 +50,27 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import angelo.viviane.weedingsite.content.WeddingContent
 import angelo.viviane.weedingsite.i18n.Language
 import angelo.viviane.weedingsite.i18n.UiText
 import angelo.viviane.weedingsite.i18n.text
-import angelo.viviane.weedingsite.ui.LanguageToggle
 import angelo.viviane.weedingsite.theme.WeddingColors
+import angelo.viviane.weedingsite.ui.INVITATION_ASPECT_RATIO
+import angelo.viviane.weedingsite.ui.INVITATION_REVEAL_FRACTION
+import angelo.viviane.weedingsite.ui.InvitationImage
+import angelo.viviane.weedingsite.ui.LanguageToggle
 import angelo.viviane.weedingsite.ui.drawHeart
 import kotlinx.coroutines.delay
 
 private const val FLAP_HEIGHT_RATIO = 0.58f
-private const val LETTER_TOP_RATIO = 0.08f
-private const val LETTER_HEIGHT_RATIO = 0.86f
-private const val LETTER_RISE_RATIO = 0.62f
+private const val ENVELOPE_HEIGHT_RATIO = 0.64f
+private const val LETTER_WIDTH_RATIO = 0.9f
+private const val ENVELOPE_MAX_WIDTH = 440
+private const val ENVELOPE_VIEWPORT_WIDTH_RATIO = 0.86f
+private const val ENVELOPE_VIEWPORT_HEIGHT_RATIO = 0.52f
 
 /**
  * Closed, glowing envelope that waits for a tap, then opens the flap, slides the invitation
@@ -103,12 +108,13 @@ fun EnvelopeIntro(onOpened: () -> Unit, onLanguageSelect: (Language) -> Unit, mo
     )
 
     val colors = MaterialTheme.colorScheme
-    Box(
+    BoxWithConstraints(
         modifier
             .fillMaxSize()
             .background(Brush.verticalGradient(listOf(colors.background, colors.primaryContainer, colors.secondaryContainer))),
         contentAlignment = Alignment.Center,
     ) {
+        val viewportHeight = maxHeight
         Column(
             Modifier.graphicsLayer {
                 alpha = 1f - exit.value
@@ -118,26 +124,36 @@ fun EnvelopeIntro(onOpened: () -> Unit, onLanguageSelect: (Language) -> Unit, mo
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text(
-                UiText.EnvelopeHeadline.text,
-                style = MaterialTheme.typography.headlineSmall,
-                color = colors.primary,
-                modifier = Modifier.graphicsLayer { alpha = 1f - flap.value },
-            )
-            Spacer(Modifier.height(96.dp))
             BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                val width = min(maxWidth * 0.86f, 440.dp)
-                Envelope(
-                    flapProgress = flap.value,
-                    letterProgress = letter.value,
-                    glow = if (opening) glow * (1f - flap.value) else glow,
-                    scale = if (opening) 1f else breathe,
-                    onClick = { opening = true },
-                    clickEnabled = !opening,
-                    modifier = Modifier.size(width, width * 0.64f),
+                val width = min(
+                    min(maxWidth * ENVELOPE_VIEWPORT_WIDTH_RATIO, ENVELOPE_MAX_WIDTH.dp),
+                    viewportHeight * ENVELOPE_VIEWPORT_HEIGHT_RATIO,
                 )
+                val letterHeightRatio = LETTER_WIDTH_RATIO / INVITATION_ASPECT_RATIO
+                val revealHeightRatio = letterHeightRatio * INVITATION_REVEAL_FRACTION
+                val heightRatio = ENVELOPE_HEIGHT_RATIO + revealHeightRatio
+                Box(Modifier.size(width, width * heightRatio)) {
+                    Envelope(
+                        flapProgress = flap.value,
+                        letterProgress = letter.value,
+                        glow = if (opening) glow * (1f - flap.value) else glow,
+                        scale = if (opening) 1f else breathe,
+                        onClick = { opening = true },
+                        clickEnabled = !opening,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    Text(
+                        UiText.EnvelopeHeadline.text,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = colors.primary,
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .offset(y = width * revealHeightRatio - 48.dp)
+                            .graphicsLayer { alpha = 1f - flap.value },
+                    )
+                }
             }
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(20.dp))
             Text(
                 UiText.EnvelopeHint.text,
                 style = MaterialTheme.typography.bodyLarge,
@@ -171,13 +187,17 @@ private fun Envelope(
                 scaleY = scale
             }
             .drawBehind {
+                val envelopeHeight = size.width * ENVELOPE_HEIGHT_RATIO
+                val glowCenter = Offset(size.width / 2f, size.height - envelopeHeight / 2f)
+                val glowRadius = size.width * 0.85f
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(glowColor.copy(alpha = 0.5f * glow), Color.Transparent),
-                        center = center,
-                        radius = size.width * 0.85f,
+                        center = glowCenter,
+                        radius = glowRadius,
                     ),
-                    radius = size.width * 0.85f,
+                    radius = glowRadius,
+                    center = glowCenter,
                 )
             }
             .clickable(
@@ -191,29 +211,47 @@ private fun Envelope(
                 contentDescription = description
             },
     ) {
-        val height = maxHeight
+        val envelopeHeight = maxWidth * ENVELOPE_HEIGHT_RATIO
+        val revealHeight = maxHeight - envelopeHeight
         val flapOpenedPastHalf = flapProgress > 0.5f
         val cornerShape = RoundedCornerShape(4.dp)
 
         Box(
             Modifier
-                .fillMaxSize()
+                .offset(y = revealHeight)
+                .fillMaxWidth()
+                .height(envelopeHeight)
                 .zIndex(0f)
                 .shadow(10.dp, cornerShape)
                 .background(WeddingColors.EnvelopeBack, cornerShape),
         )
 
-        Letter(
+        Box(
             Modifier
                 .zIndex(1f)
-                .align(Alignment.TopCenter)
-                .offset(y = height * LETTER_TOP_RATIO)
-                .fillMaxWidth(0.9f)
-                .height(height * LETTER_HEIGHT_RATIO)
-                .graphicsLayer { translationY = -letterProgress * size.height * LETTER_RISE_RATIO / LETTER_HEIGHT_RATIO },
-        )
+                .fillMaxSize()
+                .clipToBounds(),
+        ) {
+            Letter(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = revealHeight)
+                    .fillMaxWidth(LETTER_WIDTH_RATIO)
+                    .aspectRatio(INVITATION_ASPECT_RATIO)
+                    .graphicsLayer {
+                        translationY = -letterProgress * size.height * INVITATION_REVEAL_FRACTION
+                    },
+            )
+        }
 
-        Canvas(Modifier.fillMaxSize().zIndex(2f).clip(cornerShape)) {
+        Canvas(
+            Modifier
+                .offset(y = revealHeight)
+                .fillMaxWidth()
+                .height(envelopeHeight)
+                .zIndex(2f)
+                .clip(cornerShape),
+        ) {
             val w = size.width
             val h = size.height
             val notch = Offset(w / 2, h * 0.52f)
@@ -237,8 +275,9 @@ private fun Envelope(
         Canvas(
             Modifier
                 .zIndex(if (flapOpenedPastHalf) 0.5f else 3f)
+                .offset(y = revealHeight)
                 .fillMaxWidth()
-                .height(height * FLAP_HEIGHT_RATIO)
+                .height(envelopeHeight * FLAP_HEIGHT_RATIO)
                 .graphicsLayer {
                     transformOrigin = TransformOrigin(0.5f, 0f)
                     rotationX = -180f * flapProgress
@@ -268,24 +307,10 @@ private fun Envelope(
 
 @Composable
 private fun Letter(modifier: Modifier = Modifier) {
-    Column(
+    InvitationImage(
         modifier
-            .shadow(2.dp, RoundedCornerShape(6.dp))
-            .background(WeddingColors.Paper, RoundedCornerShape(6.dp))
-            .padding(top = 18.dp, start = 12.dp, end = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            WeddingContent.COUPLE_NAMES,
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            WeddingContent.DATE_SHORT,
-            style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 3.sp),
-            color = MaterialTheme.colorScheme.secondary,
-        )
-    }
+            .shadow(2.dp, RoundedCornerShape(4.dp))
+            .background(WeddingColors.Paper, RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(4.dp)),
+    )
 }

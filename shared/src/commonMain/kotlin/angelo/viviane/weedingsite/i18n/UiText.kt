@@ -5,6 +5,10 @@ object UiText {
     val EnvelopeHeadline = Localized("Recebeu um convite", "You are invited")
     val EnvelopeHint = Localized("Toque no envelope para abrir", "Tap the envelope to open")
     val EnvelopeDescription = Localized("Abrir o envelope do convite de casamento", "Open the wedding invitation envelope")
+    val InvitationImageDescription = Localized(
+        "Convite de casamento de Ângelo e Viviane",
+        "Wedding invitation for Ângelo and Viviane",
+    )
     val ScrollHint = Localized("Deslize para ver todos os detalhes", "Scroll down for all the details")
     val OpenInMaps = Localized("Abrir no Google Maps", "Open in Google Maps")
     val ViewWebsite = Localized("Ver website", "View website")
