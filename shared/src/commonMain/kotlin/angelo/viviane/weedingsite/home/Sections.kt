@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -25,9 +26,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
@@ -41,61 +43,30 @@ import angelo.viviane.weedingsite.rsvp.RsvpForm
 import angelo.viviane.weedingsite.navigation.Section
 import angelo.viviane.weedingsite.theme.WeddingColors
 import angelo.viviane.weedingsite.ui.HeartDivider
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
+import angelo.viviane.weedingsite.ui.INVITATION_ASPECT_RATIO
+import angelo.viviane.weedingsite.ui.InvitationImage
 
 private val ContentMaxWidth = 640.dp
 private val CardShape = RoundedCornerShape(20.dp)
 
-@OptIn(ExperimentalTime::class)
 @Composable
 fun InvitationSection() {
     val colors = MaterialTheme.colorScheme
-    val countdown = remember {
-        countdownLabel(Clock.System.now().toEpochMilliseconds(), WeddingContent.WEDDING_START_EPOCH_MILLIS)
-    }
     Column(
         Modifier
             .fillMaxWidth()
             .background(Brush.verticalGradient(listOf(colors.primaryContainer, colors.background)))
-            .padding(horizontal = 24.dp, vertical = 56.dp),
+            .padding(horizontal = 12.dp, vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            WeddingContent.INVITATION_INTRO.text.uppercase(),
-            style = MaterialTheme.typography.labelLarge,
-            color = colors.onSurfaceVariant,
+        InvitationImage(
+            Modifier
+                .widthIn(max = ContentMaxWidth)
+                .fillMaxWidth()
+                .aspectRatio(INVITATION_ASPECT_RATIO)
+                .shadow(8.dp, RoundedCornerShape(4.dp))
+                .clip(RoundedCornerShape(4.dp)),
         )
-        Spacer(Modifier.height(24.dp))
-        Text(WeddingContent.PARTNER_ONE, style = MaterialTheme.typography.displaySmall, color = colors.primary)
-        Text("&", style = MaterialTheme.typography.headlineMedium, color = colors.secondary)
-        Text(WeddingContent.PARTNER_TWO, style = MaterialTheme.typography.displaySmall, color = colors.primary)
-        Spacer(Modifier.height(20.dp))
-        Text(
-            WeddingContent.INVITATION_MESSAGE.text,
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 360.dp),
-        )
-        HeartDivider(Modifier.padding(vertical = 24.dp))
-        Text(WeddingContent.DATE_LONG.text, style = MaterialTheme.typography.titleLarge, color = colors.primary, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(6.dp))
-        Text(
-            "${WeddingContent.START_TIME}  |  ${WeddingContent.CITY}",
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(24.dp))
-        Surface(shape = CircleShape, color = colors.secondaryContainer) {
-            Text(
-                countdown.text,
-                style = MaterialTheme.typography.labelLarge,
-                color = colors.onSecondaryContainer,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
-            )
-        }
-        Spacer(Modifier.height(32.dp))
-        Text(UiText.ScrollHint.text, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
     }
 }
 
