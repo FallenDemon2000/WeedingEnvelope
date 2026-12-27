@@ -49,10 +49,10 @@ object WeddingContent {
         ),
         Venue(
             label = Localized("Copo-d'água", "Reception"),
-            name = "Quinta das Rosas",
-            time = Localized("A partir das 17:00", "17:00 onwards"),
-            address = "Estrada da Serra 45, 2710-000 Sintra, Portugal",
-            mapsUrl = "https://www.google.com/maps/search/?api=1&query=Sintra%2C+Portugal",
+            name = "Quinta Cascata dos Sonhos",
+            time = Localized("A partir das 13:00", "From 13:00"),
+            address = "Travessa do Moinho 77, 2715-460 Almargem do Bispo, Sintra, Portugal",
+            mapsUrl = "https://www.google.com/maps/search/?api=1&query=Quinta+Cascata+dos+Sonhos%2C+Travessa+do+Moinho+77%2C+Almargem+do+Bispo",
         ),
     )
 
