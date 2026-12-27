@@ -25,6 +25,10 @@ object WeddingContent {
         "temos a alegria de o convidar para celebrar o nosso casamento",
         "we joyfully invite you to celebrate our wedding",
     )
+    val WELCOME_MESSAGE = Localized(
+        "Estamos muito felizes por partilhar este dia convosco. A vossa presença tornará esta celebração ainda mais especial. Preparámos esta página para encontrarem todos os detalhes e viverem connosco cada momento deste dia inesquecível.\n\n Ângelo & Viviane",
+        "We are so happy to share this day with you. Your presence will make our celebration even more special. We created this page so you can find all the details and share every moment of this unforgettable day with us.\n\n Ângelo & Viviane",
+    )
 
     val schedule = listOf(
         ScheduleItem(START_TIME, Localized("Cerimónia na igreja", "Church ceremony"), Localized("Igreja de São João Batista do Lumiar.", "At Igreja de São João Batista do Lumiar.")),
