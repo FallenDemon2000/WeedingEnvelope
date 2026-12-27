@@ -91,8 +91,8 @@ object WeddingContent {
 
     val DRESS_CODE_TITLE = Localized("Formal / cocktail", "Formal / cocktail attire")
     val DRESS_CODE_DESCRIPTION = Localized(
-        "O nosso tema é lavanda e rosa. Adorávamos ver apontamentos destas cores no seu visual.",
-        "Our theme is lavender and pink. We would love to see touches of these colours in your outfit.",
+        "O nosso tema é rosa-lavanda. Adorávamos ver apontamentos desta tonalidade no seu visual.",
+        "Our theme is pink-lavender. We would love to see touches of this shade in your outfit.",
     )
     val DRESS_CODE_NOTE = Localized("Por favor, deixe o branco para a noiva.", "Please leave white for the bride.")
     val DRESS_CODE_COLOURS = listOf(
