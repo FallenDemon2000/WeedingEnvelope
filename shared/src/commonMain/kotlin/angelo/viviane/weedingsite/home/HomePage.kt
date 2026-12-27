@@ -78,6 +78,7 @@ fun HomePage(
                 items(Section.entries, key = { it.id }) { section ->
                     when (section) {
                         Section.Invitation -> InvitationSection()
+                        Section.Welcome -> WelcomeSection()
                         Section.Schedule -> ScheduleSection()
                         Section.Location -> LocationSection()
                         Section.DressCode -> DressCodeSection()

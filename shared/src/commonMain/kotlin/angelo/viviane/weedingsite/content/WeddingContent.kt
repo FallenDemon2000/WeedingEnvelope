@@ -25,6 +25,10 @@ object WeddingContent {
         "temos a alegria de o convidar para celebrar o nosso casamento",
         "we joyfully invite you to celebrate our wedding",
     )
+    val WELCOME_MESSAGE = Localized(
+        "Estamos muito felizes por partilhar este dia convosco. A vossa presença tornará esta celebração ainda mais especial. Preparámos esta página para encontrarem todos os detalhes e viverem connosco cada momento deste dia inesquecível.\n\n Ângelo & Viviane",
+        "We are so happy to share this day with you. Your presence will make our celebration even more special. We created this page so you can find all the details and share every moment of this unforgettable day with us.\n\n Ângelo & Viviane",
+    )
 
     val schedule = listOf(
         ScheduleItem(START_TIME, Localized("Cerimónia na igreja", "Church ceremony"), Localized("Igreja de São João Batista do Lumiar.", "At Igreja de São João Batista do Lumiar.")),
@@ -49,10 +53,10 @@ object WeddingContent {
         ),
         Venue(
             label = Localized("Copo-d'água", "Reception"),
-            name = "Quinta das Rosas",
-            time = Localized("A partir das 17:00", "17:00 onwards"),
-            address = "Estrada da Serra 45, 2710-000 Sintra, Portugal",
-            mapsUrl = "https://www.google.com/maps/search/?api=1&query=Sintra%2C+Portugal",
+            name = "Quinta Cascata dos Sonhos",
+            time = Localized("A partir das 13:00", "From 13:00"),
+            address = "Travessa do Moinho 77, 2715-460 Almargem do Bispo, Sintra, Portugal",
+            mapsUrl = "https://www.google.com/maps/search/?api=1&query=Quinta+Cascata+dos+Sonhos%2C+Travessa+do+Moinho+77%2C+Almargem+do+Bispo",
         ),
     )
 
@@ -91,8 +95,8 @@ object WeddingContent {
 
     val DRESS_CODE_TITLE = Localized("Formal / cocktail", "Formal / cocktail attire")
     val DRESS_CODE_DESCRIPTION = Localized(
-        "O nosso tema é lavanda e rosa. Adorávamos ver apontamentos destas cores no seu visual.",
-        "Our theme is lavender and pink. We would love to see touches of these colours in your outfit.",
+        "O nosso tema é rosa-lavanda. Adorávamos ver apontamentos desta tonalidade no seu visual.",
+        "Our theme is pink-lavender. We would love to see touches of this shade in your outfit.",
     )
     val DRESS_CODE_NOTE = Localized("Por favor, deixe o branco para a noiva.", "Please leave white for the bride.")
     val DRESS_CODE_COLOURS = listOf(

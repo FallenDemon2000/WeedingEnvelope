@@ -69,6 +69,13 @@ fun InvitationSection() {
 }
 
 @Composable
+fun WelcomeSection() = SectionContainer(Section.Welcome) {
+    InfoCard(horizontalAlignment = Alignment.CenterHorizontally) {
+        BodyText(WeddingContent.WELCOME_MESSAGE.text)
+    }
+}
+
+@Composable
 fun ScheduleSection() = SectionContainer(Section.Schedule) {
     InfoCard {
         WeddingContent.schedule.forEachIndexed { index, item ->
