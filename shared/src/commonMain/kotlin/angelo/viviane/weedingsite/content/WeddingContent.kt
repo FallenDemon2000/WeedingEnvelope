@@ -107,8 +107,8 @@ object WeddingContent {
     )
 
     val RSVP_MESSAGE = Localized(
-        "Adorávamos saber se pode celebrar connosco.",
-        "We would love to know if you can celebrate with us.",
+        "Adorávamos saber se pode estar presente na celebração do nosso casamento.",
+        "We would love to know if you can be present at our wedding celebration.",
     )
     val RSVP_DEADLINE = Localized("Por favor, responda até 31 de julho de 2027", "Please reply by 31 July 2027")
 
