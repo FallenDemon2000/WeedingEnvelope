@@ -17,8 +17,8 @@ object UiText {
 
     val RsvpOpen = Localized("Confirmar", "Confirm")
     val RsvpClose = Localized("Fechar", "Close")
-    val RsvpNameLabel = Localized("O seu nome", "Your name")
-    val RsvpNameHint = Localized("Nome e apelido (ou nomes da família)", "Full name (or family names)")
+    val RsvpNameLabel = Localized("Nome dos participantes", "Participants' names")
+    val RsvpNameHint = Localized("i.e., João e Sara", "i.e., John and Sara")
     val RsvpMessageLabel = Localized("Mensagem (opcional)", "Message (optional)")
     val RsvpMessageHint = Localized("Alergias, restrições alimentares…", "Allergies, dietary needs…")
     val RsvpYes = Localized("Sim, vou!", "I'll be there!")
