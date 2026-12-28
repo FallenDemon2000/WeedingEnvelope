@@ -9,17 +9,11 @@ object UiText {
         "Convite de casamento de Ângelo e Viviane",
         "Wedding invitation for Ângelo and Viviane",
     )
-    val ScrollHint = Localized("Deslize para ver todos os detalhes", "Scroll down for all the details")
     val OpenInMaps = Localized("Abrir no Google Maps", "Open in Google Maps")
     val ViewWebsite = Localized("Ver website", "View website")
     val WithLove = Localized("Com amor,", "With love,")
     val ReplayEnvelope = Localized("Abrir o envelope novamente", "Open the envelope again")
     val ChooseLanguage = Localized("Idioma", "Language")
-
-    val Today = Localized("É hoje!", "Today is the day!")
-    val ThankYou = Localized("Obrigado por celebrarem connosco", "Thank you for celebrating with us")
-    val OneDayLeft = Localized("Falta 1 dia", "1 day to go")
-    fun daysLeft(days: Long) = Localized("Faltam $days dias", "$days days to go")
 
     val RsvpOpen = Localized("Confirmar", "Confirm")
     val RsvpClose = Localized("Fechar", "Close")

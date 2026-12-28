@@ -49,7 +49,6 @@ private val WeddingColorScheme = lightColorScheme(
 
 private val WeddingTypography = Typography().let { base ->
     base.copy(
-        displaySmall = base.displaySmall.copy(fontWeight = FontWeight.Light, letterSpacing = 1.sp),
         headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Light, letterSpacing = 3.sp),
         labelLarge = base.labelLarge.copy(letterSpacing = 1.sp),
     )

@@ -50,7 +50,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.zIndex
@@ -177,9 +176,8 @@ private fun Envelope(
     clickEnabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val glowColor = MaterialTheme.colorScheme.secondary
+    val accent = MaterialTheme.colorScheme.secondary
     val description = UiText.EnvelopeDescription.text
-    val sealColor = MaterialTheme.colorScheme.secondary
     BoxWithConstraints(
         modifier
             .graphicsLayer {
@@ -192,7 +190,7 @@ private fun Envelope(
                 val glowRadius = size.width * 0.85f
                 drawCircle(
                     brush = Brush.radialGradient(
-                        colors = listOf(glowColor.copy(alpha = 0.5f * glow), Color.Transparent),
+                        colors = listOf(accent.copy(alpha = 0.5f * glow), Color.Transparent),
                         center = glowCenter,
                         radius = glowRadius,
                     ),
@@ -297,7 +295,7 @@ private fun Envelope(
             if (!flapOpenedPastHalf) {
                 val sealRadius = w * 0.07f
                 val sealCenter = Offset(w / 2, h - sealRadius * 0.9f)
-                drawCircle(sealColor, radius = sealRadius, center = sealCenter)
+                drawCircle(accent, radius = sealRadius, center = sealCenter)
                 drawCircle(Color.White.copy(alpha = 0.35f), radius = sealRadius * 0.8f, center = sealCenter, style = Stroke(width = 2f))
                 drawHeart(sealCenter, sealRadius, Color.White)
             }

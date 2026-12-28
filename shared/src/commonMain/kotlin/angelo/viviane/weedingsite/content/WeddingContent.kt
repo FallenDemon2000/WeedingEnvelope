@@ -7,24 +7,10 @@ import angelo.viviane.weedingsite.i18n.Localized
  * Some details are still placeholder data and should be replaced as plans are confirmed.
  */
 object WeddingContent {
-    const val PARTNER_ONE = "Ângelo"
-    const val PARTNER_TWO = "Viviane"
-    const val COUPLE_NAMES = "$PARTNER_ONE & $PARTNER_TWO"
+    const val COUPLE_NAMES = "Ângelo & Viviane"
     const val MONOGRAM = "Â & V"
-
-    val DATE_LONG = Localized("Sábado, 04 de Setembro de 2027", "Saturday, 04 September 2027")
-    const val DATE_SHORT = "04.09.2027"
     const val START_TIME = "10:00"
-    const val CITY = "Lumiar, Lisboa"
 
-    /** Guest-facing ceremony start, 2027-09-04 10:00 Lisbon time (UTC+1). */
-    const val WEDDING_START_EPOCH_MILLIS = 1_820_048_400_000L
-
-    val INVITATION_INTRO = Localized("Juntamente com as nossas famílias", "Together with our families")
-    val INVITATION_MESSAGE = Localized(
-        "temos a alegria de o convidar para celebrar o nosso casamento",
-        "we joyfully invite you to celebrate our wedding",
-    )
     val WELCOME_MESSAGE = Localized(
         "Estamos muito felizes por partilhar este dia convosco. A vossa presença tornará esta celebração ainda mais especial. Preparámos esta página para encontrarem todos os detalhes e viverem connosco cada momento deste dia inesquecível.\n\n Ângelo & Viviane",
         "We are so happy to share this day with you. Your presence will make our celebration even more special. We created this page so you can find all the details and share every moment of this unforgettable day with us.\n\n Ângelo & Viviane",
