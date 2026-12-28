@@ -12,6 +12,10 @@ object UiText {
     val OpenInMaps = Localized("Abrir no Google Maps", "Open in Google Maps")
     val ViewWebsite = Localized("Ver website", "View website")
     val WithLove = Localized("Com amor,", "With love,")
+    val CouplePhotoDescription = Localized(
+        "Ângelo e Viviane juntos",
+        "Ângelo and Viviane together",
+    )
     val ReplayEnvelope = Localized("Abrir o envelope novamente", "Open the envelope again")
     val ChooseLanguage = Localized("Idioma", "Language")
 

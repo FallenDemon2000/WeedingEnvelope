@@ -42,9 +42,13 @@ import angelo.viviane.weedingsite.theme.WeddingColors
 import angelo.viviane.weedingsite.ui.HeartDivider
 import angelo.viviane.weedingsite.ui.INVITATION_ASPECT_RATIO
 import angelo.viviane.weedingsite.ui.InvitationImage
+import org.jetbrains.compose.resources.painterResource
+import weedingsite.shared.generated.resources.Res
+import weedingsite.shared.generated.resources.angelo_viviane
 
 private val ContentMaxWidth = 640.dp
 private val CardShape = RoundedCornerShape(20.dp)
+private const val CouplePhotoAspectRatio = 900f / 1600f
 
 @Composable
 fun InvitationSection() {
@@ -173,12 +177,24 @@ fun AccommodationSection() = SectionContainer(Section.Accommodation) {
 @Composable
 fun Footer(onReplayEnvelope: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 40.dp),
+        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         HeartDivider()
-        Spacer(Modifier.height(12.dp))
         Text("${UiText.WithLove.text} ${WeddingContent.COUPLE_NAMES}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+        Image(
+            painter = painterResource(Res.drawable.angelo_viviane),
+            contentDescription = UiText.CouplePhotoDescription.text,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .widthIn(max = 320.dp)
+                .fillMaxWidth()
+                .aspectRatio(CouplePhotoAspectRatio)
+                .shadow(6.dp, CardShape)
+                .clip(CardShape)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape),
+        )
         TextButton(onClick = onReplayEnvelope) { Text(UiText.ReplayEnvelope.text) }
     }
 }
