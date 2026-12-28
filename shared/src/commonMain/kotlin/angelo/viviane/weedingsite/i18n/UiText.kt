@@ -2,7 +2,7 @@ package angelo.viviane.weedingsite.i18n
 
 /** Fixed interface texts (buttons, labels, hints). Wedding details live in `WeddingContent`. */
 object UiText {
-    val EnvelopeHeadline = Localized("Recebeu um convite", "You are invited")
+    val EnvelopeHeadline = Localized("Recebeu um convite", "You received an invite")
     val EnvelopeHint = Localized("Toque no envelope para abrir", "Tap the envelope to open")
     val EnvelopeDescription = Localized("Abrir o envelope do convite de casamento", "Open the wedding invitation envelope")
     val InvitationImageDescription = Localized(
@@ -12,13 +12,21 @@ object UiText {
     val OpenInMaps = Localized("Abrir no Google Maps", "Open in Google Maps")
     val ViewWebsite = Localized("Ver website", "View website")
     val WithLove = Localized("Com amor,", "With love,")
+    val CouplePhotoDescription = Localized(
+        "Ângelo e Viviane juntos",
+        "Ângelo and Viviane together",
+    )
     val ReplayEnvelope = Localized("Abrir o envelope novamente", "Open the envelope again")
     val ChooseLanguage = Localized("Idioma", "Language")
+    val DressCodeExamplesDescription = Localized(
+        "Exemplos de trajes formais e cocktail",
+        "Examples of formal and cocktail outfits",
+    )
 
     val RsvpOpen = Localized("Confirmar", "Confirm")
     val RsvpClose = Localized("Fechar", "Close")
-    val RsvpNameLabel = Localized("O seu nome", "Your name")
-    val RsvpNameHint = Localized("Nome e apelido (ou nomes da família)", "Full name (or family names)")
+    val RsvpNameLabel = Localized("Nome dos participantes", "Participants' names")
+    val RsvpNameHint = Localized("i.e., João e Sara", "i.e., John and Sara")
     val RsvpMessageLabel = Localized("Mensagem (opcional)", "Message (optional)")
     val RsvpMessageHint = Localized("Alergias, restrições alimentares…", "Allergies, dietary needs…")
     val RsvpYes = Localized("Sim, vou!", "I'll be there!")

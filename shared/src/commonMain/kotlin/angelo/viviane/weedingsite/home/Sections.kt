@@ -1,6 +1,7 @@
 package angelo.viviane.weedingsite.home
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -42,9 +44,14 @@ import angelo.viviane.weedingsite.theme.WeddingColors
 import angelo.viviane.weedingsite.ui.HeartDivider
 import angelo.viviane.weedingsite.ui.INVITATION_ASPECT_RATIO
 import angelo.viviane.weedingsite.ui.InvitationImage
+import org.jetbrains.compose.resources.painterResource
+import weedingsite.shared.generated.resources.Res
+import weedingsite.shared.generated.resources.angelo_viviane
+import weedingsite.shared.generated.resources.dress_code_examples
 
 private val ContentMaxWidth = 640.dp
 private val CardShape = RoundedCornerShape(20.dp)
+private const val CouplePhotoAspectRatio = 900f / 1600f
 
 @Composable
 fun InvitationSection() {
@@ -127,6 +134,15 @@ fun DressCodeSection() = SectionContainer(Section.DressCode) {
                 .forEach { [name, color] -> Swatch(name.text, color) }
         }
         Spacer(Modifier.height(16.dp))
+        Image(
+            painter = painterResource(Res.drawable.dress_code_examples),
+            contentDescription = UiText.DressCodeExamplesDescription.text,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 12.dp, top = 12.dp, end = 12.dp),
+        )
+        Spacer(Modifier.height(16.dp))
         Text(WeddingContent.DRESS_CODE_NOTE.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -173,12 +189,24 @@ fun AccommodationSection() = SectionContainer(Section.Accommodation) {
 @Composable
 fun Footer(onReplayEnvelope: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 40.dp),
+        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         HeartDivider()
-        Spacer(Modifier.height(12.dp))
         Text("${UiText.WithLove.text} ${WeddingContent.COUPLE_NAMES}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+        Image(
+            painter = painterResource(Res.drawable.angelo_viviane),
+            contentDescription = UiText.CouplePhotoDescription.text,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .widthIn(max = 320.dp)
+                .fillMaxWidth()
+                .aspectRatio(CouplePhotoAspectRatio)
+                .shadow(6.dp, CardShape)
+                .clip(CardShape)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CardShape),
+        )
         TextButton(onClick = onReplayEnvelope) { Text(UiText.ReplayEnvelope.text) }
     }
 }
