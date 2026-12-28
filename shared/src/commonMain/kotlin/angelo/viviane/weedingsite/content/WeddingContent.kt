@@ -7,24 +7,10 @@ import angelo.viviane.weedingsite.i18n.Localized
  * Some details are still placeholder data and should be replaced as plans are confirmed.
  */
 object WeddingContent {
-    const val PARTNER_ONE = "Ângelo"
-    const val PARTNER_TWO = "Viviane"
-    const val COUPLE_NAMES = "$PARTNER_ONE & $PARTNER_TWO"
+    const val COUPLE_NAMES = "Ângelo & Viviane"
     const val MONOGRAM = "Â & V"
-
-    val DATE_LONG = Localized("Sábado, 04 de Setembro de 2027", "Saturday, 04 September 2027")
-    const val DATE_SHORT = "04.09.2027"
     const val START_TIME = "10:00"
-    const val CITY = "Lumiar, Lisboa"
 
-    /** Guest-facing ceremony start, 2027-09-04 10:00 Lisbon time (UTC+1). */
-    const val WEDDING_START_EPOCH_MILLIS = 1_820_048_400_000L
-
-    val INVITATION_INTRO = Localized("Juntamente com as nossas famílias", "Together with our families")
-    val INVITATION_MESSAGE = Localized(
-        "temos a alegria de o convidar para celebrar o nosso casamento",
-        "we joyfully invite you to celebrate our wedding",
-    )
     val WELCOME_MESSAGE = Localized(
         "Estamos muito felizes por partilhar este dia convosco. A vossa presença tornará esta celebração ainda mais especial. Preparámos esta página para encontrarem todos os detalhes e viverem connosco cada momento deste dia inesquecível.\n\n Ângelo & Viviane",
         "We are so happy to share this day with you. Your presence will make our celebration even more special. We created this page so you can find all the details and share every moment of this unforgettable day with us.\n\n Ângelo & Viviane",
@@ -34,13 +20,13 @@ object WeddingContent {
         ScheduleItem(START_TIME, Localized("Cerimónia na igreja", "Church ceremony"), Localized("Igreja de São João Batista do Lumiar.", "At Igreja de São João Batista do Lumiar.")),
         ScheduleItem("12:00", Localized("Autocarro para o espaço", "Bus to the venue"), Localized("Partida após a cerimónia.", "Departure after the ceremony.")),
         ScheduleItem("13:00", Localized("Chegada ao espaço", "Arrival at the venue"), Localized("Receção dos convidados.", "Guest reception.")),
-        ScheduleItem("14:00", Localized("Sessão de fotografias", "Photo session"), Localized("Fotografias dos noivos e convidados.", "Photos with the newlyweds and guests.")),
-        ScheduleItem("14:30", Localized("Entrada dos noivos", "Newlyweds' entrance"), Localized("Entrada dos noivos no espaço.", "The newlyweds enter the venue.")),
-        ScheduleItem("15:00", Localized("Almoço", "Lunch"), Localized("Almoço de celebração.", "Celebration lunch.")),
-        ScheduleItem("16:00", Localized("Primeira dança", "First dance"), Localized("A primeira dança dos noivos.", "The newlyweds' first dance.")),
-        ScheduleItem("16:30", Localized("Abertura da pista", "Dance floor opens"), Localized("Início da dança.", "Dancing begins.")),
-        ScheduleItem("18:00", Localized("Bolo dos noivos", "Wedding cake"), Localized("Corte do bolo.", "Cake cutting.")),
-        ScheduleItem("20:00", Localized("Autocarro de regresso à igreja", "Bus back to the church"), Localized("Partida do espaço em direção à igreja.", "Departure from the venue back to the church.")),
+        ScheduleItem("13:30", Localized("Sessão de fotografias", "Photo session"), Localized("Fotografias dos noivos e convidados.", "Photos with the newlyweds and guests.")),
+        ScheduleItem("15:00", Localized("Entrada dos noivos", "Newlyweds' entrance"), Localized("Entrada dos noivos no espaço.", "The newlyweds enter the venue.")),
+        ScheduleItem("15:30", Localized("Almoço", "Lunch"), Localized("Almoço de celebração.", "Celebration lunch.")),
+        ScheduleItem("17:00", Localized("Primeira dança", "First dance"), Localized("A primeira dança dos noivos.", "The newlyweds' first dance.")),
+        ScheduleItem("18:00", Localized("Abertura da pista", "Dance floor opens"), Localized("Início da dança.", "Dancing begins.")),
+        ScheduleItem("20:00", Localized("Bolo dos noivos", "Wedding cake"), Localized("Corte do bolo.", "Cake cutting.")),
+        ScheduleItem("22:00", Localized("Autocarro de regresso à igreja", "Bus back to the church"), Localized("Partida do espaço em direção à igreja.", "Departure from the venue back to the church.")),
     )
 
     val venues = listOf(
