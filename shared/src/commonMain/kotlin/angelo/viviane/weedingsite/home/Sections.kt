@@ -38,7 +38,6 @@ import angelo.viviane.weedingsite.content.WeddingContent
 import angelo.viviane.weedingsite.i18n.UiText
 import angelo.viviane.weedingsite.i18n.text
 import angelo.viviane.weedingsite.navigation.Section
-import angelo.viviane.weedingsite.rsvp.RsvpForm
 import angelo.viviane.weedingsite.theme.WeddingColors
 import angelo.viviane.weedingsite.ui.HeartDivider
 import angelo.viviane.weedingsite.ui.INVITATION_ASPECT_RATIO
@@ -131,23 +130,6 @@ fun DressCodeSection() = SectionContainer(Section.DressCode) {
         Text(WeddingContent.DRESS_CODE_NOTE.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
-
-@Composable
-fun RsvpSection() = SectionContainer(Section.Rsvp) {
-    InfoCard(horizontalAlignment = Alignment.CenterHorizontally) {
-        BodyText(WeddingContent.RSVP_MESSAGE.text)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            WeddingContent.RSVP_DEADLINE.text,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.secondary,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(20.dp))
-        RsvpForm()
-    }
-}
-
 
 @Composable
 fun AccommodationSection() = SectionContainer(Section.Accommodation) {

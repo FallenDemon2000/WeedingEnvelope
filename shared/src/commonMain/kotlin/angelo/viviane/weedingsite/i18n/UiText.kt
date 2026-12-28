@@ -21,6 +21,8 @@ object UiText {
     val OneDayLeft = Localized("Falta 1 dia", "1 day to go")
     fun daysLeft(days: Long) = Localized("Faltam $days dias", "$days days to go")
 
+    val RsvpOpen = Localized("Confirmar", "Confirm")
+    val RsvpClose = Localized("Fechar", "Close")
     val RsvpNameLabel = Localized("O seu nome", "Your name")
     val RsvpNameHint = Localized("Nome e apelido (ou nomes da família)", "Full name (or family names)")
     val RsvpMessageLabel = Localized("Mensagem (opcional)", "Message (optional)")
