@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import angelo.viviane.weedingsite.envelope.EnvelopeIntro
 import angelo.viviane.weedingsite.home.HomePage
@@ -20,6 +21,7 @@ import angelo.viviane.weedingsite.i18n.languageFromQuery
 import angelo.viviane.weedingsite.i18n.queryWithLanguage
 import angelo.viviane.weedingsite.i18n.resolveLanguage
 import angelo.viviane.weedingsite.navigation.Section
+import angelo.viviane.weedingsite.navigation.isRsvpHash
 import angelo.viviane.weedingsite.navigation.shouldShowEnvelope
 import angelo.viviane.weedingsite.platform.currentUrlHash
 import angelo.viviane.weedingsite.platform.currentUrlQuery
@@ -30,6 +32,7 @@ import angelo.viviane.weedingsite.platform.saveLanguageCode
 import angelo.viviane.weedingsite.platform.savedLanguageCode
 import angelo.viviane.weedingsite.platform.setDocumentLanguage
 import angelo.viviane.weedingsite.platform.setEnvelopeOpened
+import angelo.viviane.weedingsite.rsvp.RsvpFormState
 import angelo.viviane.weedingsite.theme.WeddingTheme
 
 @Composable
@@ -47,8 +50,10 @@ fun App() {
 
     CompositionLocalProvider(LocalLanguage provides language) {
         WeddingTheme {
-            var linkedSection by remember { mutableStateOf(Section.fromHash(currentUrlHash())) }
-            var showEnvelope by remember { mutableStateOf(shouldShowEnvelope(hasOpenedEnvelope(), linkedSection)) }
+            var initialHash by remember { mutableStateOf(currentUrlHash()) }
+            var showEnvelope by remember { mutableStateOf(shouldShowEnvelope(hasOpenedEnvelope(), initialHash)) }
+            val rsvpScope = rememberCoroutineScope()
+            val rsvpState = remember(rsvpScope) { RsvpFormState(rsvpScope) }
 
             AnimatedContent(
                 targetState = showEnvelope,
@@ -65,11 +70,13 @@ fun App() {
                     )
                 } else {
                     HomePage(
-                        initialSection = linkedSection,
+                        initialSection = Section.fromHash(initialHash),
+                        openRsvpOnStart = isRsvpHash(initialHash),
+                        rsvpState = rsvpState,
                         onReplayEnvelope = {
                             setEnvelopeOpened(false)
                             replaceUrlHash(null)
-                            linkedSection = null
+                            initialHash = ""
                             showEnvelope = true
                         },
                         onLanguageSelect = selectLanguage,

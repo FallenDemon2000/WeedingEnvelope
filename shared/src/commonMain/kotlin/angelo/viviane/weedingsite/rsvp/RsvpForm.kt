@@ -16,8 +16,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,33 +25,44 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import angelo.viviane.weedingsite.content.WeddingContent
+import angelo.viviane.weedingsite.i18n.Language
 import angelo.viviane.weedingsite.i18n.LocalLanguage
 import angelo.viviane.weedingsite.i18n.UiText
 import angelo.viviane.weedingsite.i18n.text
 import angelo.viviane.weedingsite.platform.postForm
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-private enum class RsvpStatus { Editing, Sending, SentYes, SentNo, Failed }
+internal enum class RsvpStatus { Editing, Sending, SentYes, SentNo, Failed }
 
-/** Name, optional message and two buttons; the reply is sent to Netlify Forms, which emails the couple. */
-@Composable
-fun RsvpForm(modifier: Modifier = Modifier) {
-    val language = LocalLanguage.current
-    val scope = rememberCoroutineScope()
-    val uriHandler = LocalUriHandler.current
-    var name by rememberSaveable { mutableStateOf("") }
-    var message by rememberSaveable { mutableStateOf("") }
-    var nameMissing by rememberSaveable { mutableStateOf(false) }
-    var status by rememberSaveable { mutableStateOf(RsvpStatus.Editing) }
+internal class RsvpFormState(private val scope: CoroutineScope) {
+    var name by mutableStateOf("")
+        private set
+    var message by mutableStateOf("")
+    var nameMissing by mutableStateOf(false)
+        private set
+    var status by mutableStateOf(RsvpStatus.Editing)
+        private set
 
-    fun reply(attending: Boolean) {
+    fun updateName(value: String) {
+        name = value
+        if (value.isNotBlank()) nameMissing = false
+    }
+
+    fun changeAnswer() {
+        status = RsvpStatus.Editing
+    }
+
+    fun reply(attending: Boolean, language: Language) {
+        if (status == RsvpStatus.Sending) return
         if (name.isBlank()) {
             nameMissing = true
             return
         }
+        val body = rsvpFormBody(RsvpReply(name, attending, message, language.code))
         status = RsvpStatus.Sending
         scope.launch {
-            val sent = postForm(rsvpFormBody(RsvpReply(name, attending, message, language.code)))
+            val sent = postForm(body)
             status = when {
                 !sent -> RsvpStatus.Failed
                 attending -> RsvpStatus.SentYes
@@ -61,6 +70,14 @@ fun RsvpForm(modifier: Modifier = Modifier) {
             }
         }
     }
+}
+
+/** Name, optional message and two buttons; the reply is sent to Netlify Forms, which emails the couple. */
+@Composable
+internal fun RsvpForm(state: RsvpFormState, modifier: Modifier = Modifier) {
+    val language = LocalLanguage.current
+    val uriHandler = LocalUriHandler.current
+    val status = state.status
 
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (status == RsvpStatus.SentYes || status == RsvpStatus.SentNo) {
@@ -70,21 +87,18 @@ fun RsvpForm(modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
             )
-            TextButton(onClick = { status = RsvpStatus.Editing }) { Text(UiText.RsvpChangeAnswer.text) }
+            TextButton(onClick = state::changeAnswer) { Text(UiText.RsvpChangeAnswer.text) }
             return@Column
         }
 
         val sending = status == RsvpStatus.Sending
         OutlinedTextField(
-            value = name,
-            onValueChange = {
-                name = it
-                if (it.isNotBlank()) nameMissing = false
-            },
+            value = state.name,
+            onValueChange = state::updateName,
             label = { Text(UiText.RsvpNameLabel.text) },
             placeholder = { Text(UiText.RsvpNameHint.text) },
-            isError = nameMissing,
-            supportingText = if (nameMissing) ({ Text(UiText.RsvpNameRequired.text) }) else null,
+            isError = state.nameMissing,
+            supportingText = if (state.nameMissing) ({ Text(UiText.RsvpNameRequired.text) }) else null,
             singleLine = true,
             enabled = !sending,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
@@ -92,8 +106,8 @@ fun RsvpForm(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
-            value = message,
-            onValueChange = { message = it },
+            value = state.message,
+            onValueChange = { state.message = it },
             label = { Text(UiText.RsvpMessageLabel.text) },
             placeholder = { Text(UiText.RsvpMessageHint.text) },
             minLines = 2,
@@ -102,10 +116,10 @@ fun RsvpForm(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(16.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = { reply(attending = true) }, enabled = !sending, modifier = Modifier.weight(1f)) {
+            Button(onClick = { state.reply(attending = true, language = language) }, enabled = !sending, modifier = Modifier.weight(1f)) {
                 Text(UiText.RsvpYes.text, textAlign = TextAlign.Center)
             }
-            OutlinedButton(onClick = { reply(attending = false) }, enabled = !sending, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = { state.reply(attending = false, language = language) }, enabled = !sending, modifier = Modifier.weight(1f)) {
                 Text(UiText.RsvpNo.text, textAlign = TextAlign.Center)
             }
         }

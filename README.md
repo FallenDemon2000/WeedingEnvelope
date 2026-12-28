@@ -2,11 +2,12 @@
 
 A one-page wedding website built with Kotlin/JS and Compose Multiplatform for the browser.
 Guests open a glowing envelope, watch it open, and land on the invitation with a sticky menu for
-the schedule, location, dress code, RSVP and accommodation.
+the schedule, location, dress code and accommodation. A floating RSVP button opens the reply form.
 
 - **Languages:** Portuguese by default; English via the PT/EN toggle or by sharing a link with `?lang=en`
   (e.g. `https://your-site.netlify.app/?lang=en`). The choice is remembered on the guest's device.
-- **Section links:** `#rsvp`, `#location`, etc. open a section directly and skip the envelope.
+- **Direct links:** `#location` and other section links skip the envelope and jump to that section.
+  `#rsvp` skips the envelope and opens the RSVP dialog.
 - **Content:** all texts live in `shared/src/commonMain/kotlin/angelo/viviane/weedingsite/content/WeddingContent.kt`
   (Portuguese and English side by side); interface labels are in `i18n/UiText.kt`.
 
