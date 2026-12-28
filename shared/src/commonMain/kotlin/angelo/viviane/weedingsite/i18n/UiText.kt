@@ -2,7 +2,7 @@ package angelo.viviane.weedingsite.i18n
 
 /** Fixed interface texts (buttons, labels, hints). Wedding details live in `WeddingContent`. */
 object UiText {
-    val EnvelopeHeadline = Localized("Recebeu um convite", "You are invited")
+    val EnvelopeHeadline = Localized("Recebeu um convite", "You received an invite")
     val EnvelopeHint = Localized("Toque no envelope para abrir", "Tap the envelope to open")
     val EnvelopeDescription = Localized("Abrir o envelope do convite de casamento", "Open the wedding invitation envelope")
     val InvitationImageDescription = Localized(
