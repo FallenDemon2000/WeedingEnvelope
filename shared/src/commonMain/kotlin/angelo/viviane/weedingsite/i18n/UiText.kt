@@ -18,6 +18,10 @@ object UiText {
     )
     val ReplayEnvelope = Localized("Abrir o envelope novamente", "Open the envelope again")
     val ChooseLanguage = Localized("Idioma", "Language")
+    val DressCodeExamplesDescription = Localized(
+        "Exemplos de trajes formais e cocktail",
+        "Examples of formal and cocktail outfits",
+    )
 
     val RsvpOpen = Localized("Confirmar", "Confirm")
     val RsvpClose = Localized("Fechar", "Close")

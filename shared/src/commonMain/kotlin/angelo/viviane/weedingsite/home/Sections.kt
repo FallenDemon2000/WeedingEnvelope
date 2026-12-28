@@ -1,6 +1,7 @@
 package angelo.viviane.weedingsite.home
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -45,6 +47,7 @@ import angelo.viviane.weedingsite.ui.InvitationImage
 import org.jetbrains.compose.resources.painterResource
 import weedingsite.shared.generated.resources.Res
 import weedingsite.shared.generated.resources.angelo_viviane
+import weedingsite.shared.generated.resources.dress_code_examples
 
 private val ContentMaxWidth = 640.dp
 private val CardShape = RoundedCornerShape(20.dp)
@@ -130,6 +133,15 @@ fun DressCodeSection() = SectionContainer(Section.DressCode) {
                 .zip(listOf(WeddingColors.Lavender, WeddingColors.Lilac, WeddingColors.Blush, WeddingColors.Rose))
                 .forEach { [name, color] -> Swatch(name.text, color) }
         }
+        Spacer(Modifier.height(16.dp))
+        Image(
+            painter = painterResource(Res.drawable.dress_code_examples),
+            contentDescription = UiText.DressCodeExamplesDescription.text,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 12.dp, top = 12.dp, end = 12.dp),
+        )
         Spacer(Modifier.height(16.dp))
         Text(WeddingContent.DRESS_CODE_NOTE.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
